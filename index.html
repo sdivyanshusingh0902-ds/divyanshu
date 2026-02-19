@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Triage System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f9ff;
+            text-align: center;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input, button {
+            margin: 5px;
+            padding: 8px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #output {
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🏥 Hospital Triage System</h2>
+    <p><b>Priority Type:</b> Max Heap (Higher severity = Higher priority)</p>
+
+    <input type="text" id="name" placeholder="Patient Name">
+    <input type="number" id="severity" placeholder="Severity (1-5)" min="1" max="5">
+    <br>
+    <button onclick="addPatient()">Add Patient</button>
+    <button onclick="treatPatient()">Treat Next Patient</button>
+    <button onclick="showPatients()">Show Waiting Patients</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+    let queue = [];
+
+    function addPatient() {
+        let name = document.getElementById("name").value;
+        let severity = parseInt(document.getElementById("severity").value);
+
+        if (!name || severity < 1 || severity > 5) {
+            alert("Enter valid name and severity (1-5)");
+            return;
+        }
+
+        queue.push({ name: name, severity: severity });
+
+        // Sort as Max Heap (Highest severity first)
+        queue.sort((a, b) => b.severity - a.severity);
+
+        document.getElementById("output").innerHTML =
+            "Patient " + name + " added with severity " + severity;
+
+        document.getElementById("name").value = "";
+        document.getElementById("severity").value = "";
+    }
+
+    function treatPatient() {
+        if (queue.length === 0) {
+            document.getElementById("output").innerHTML = "No patients waiting!";
+            return;
+        }
+
+        let patient = queue.shift();
+        document.getElementById("output").innerHTML =
+            "Treating Patient: " + patient.name +
+            " (Severity: " + patient.severity + ")";
+    }
+
+    function showPatients() {
+        if (queue.length === 0) {
+            document.getElementById("output").innerHTML = "No patients waiting!";
+            return;
+        }
+
+        let list = "<b>Waiting Patients (Highest Priority First):</b><br>";
+        queue.forEach(p => {
+            list += "Name: " + p.name + ", Severity: " + p.severity + "<br>";
+        });
+
+        document.getElementById("output").innerHTML = list;
+    }
+</script>
+
+</body>
+</html>
